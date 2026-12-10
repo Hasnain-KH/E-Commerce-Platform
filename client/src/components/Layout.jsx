@@ -1,14 +1,23 @@
 import { Outlet, useLocation } from 'react-router-dom';
 import { useEffect } from 'react';
+import { useLenis } from 'lenis/react';
 import Header from './Header';
 import Footer from './Footer';
+import Preloader from './Preloader';
+import ScrollProgress from './ScrollProgress';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
+  const lenis = useLenis();
 
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, [pathname]);
+    if (lenis) {
+      lenis.scrollTo(0);
+      return;
+    }
+
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, [pathname, lenis]);
 
   return null;
 }
@@ -16,6 +25,8 @@ function ScrollToTop() {
 function Layout() {
   return (
     <div className="flex min-h-screen flex-col">
+      <Preloader />
+      <ScrollProgress />
       <ScrollToTop />
       <Header />
       <main className="flex-1">
