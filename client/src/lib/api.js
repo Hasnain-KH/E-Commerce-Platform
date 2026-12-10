@@ -1,13 +1,15 @@
-const API_BASE_URL =
-  import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+const API_BASE_URL = '/api';
 
 export const getProducts = async ({ featured } = {}) => {
-  const url = new URL(`${API_BASE_URL}/products`);
+  const params = new URLSearchParams();
   if (featured) {
-    url.searchParams.set('featured', 'true');
+    params.set('featured', 'true');
   }
 
-  const response = await fetch(url.toString());
+  const query = params.toString();
+  const response = await fetch(
+    `${API_BASE_URL}/products${query ? `?${query}` : ''}`
+  );
 
   if (!response.ok) {
     throw new Error('Unable to load products right now.');

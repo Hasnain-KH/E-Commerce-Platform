@@ -1,6 +1,6 @@
 const products = [
   {
-    name: 'Santal d’Aube',
+    name: "Santal d'Aube",
     description:
       'Creamy sandalwood meets soft iris and a whisper of cardamom. Warm, close, and quietly captivating.',
     price: 98,
