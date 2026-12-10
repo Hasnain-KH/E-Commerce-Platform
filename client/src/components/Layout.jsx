@@ -7,17 +7,31 @@ import Preloader from './Preloader';
 import ScrollProgress from './ScrollProgress';
 
 function ScrollToTop() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   const lenis = useLenis();
 
   useEffect(() => {
+    if (hash) {
+      const target = document.getElementById(hash.slice(1));
+      if (!target) {
+        return;
+      }
+
+      if (lenis) {
+        lenis.scrollTo(target, { offset: -76 });
+      } else {
+        target.scrollIntoView({ behavior: 'auto', block: 'start' });
+      }
+      return;
+    }
+
     if (lenis) {
       lenis.scrollTo(0);
       return;
     }
 
     window.scrollTo({ top: 0, behavior: 'auto' });
-  }, [pathname, lenis]);
+  }, [pathname, hash, lenis]);
 
   return null;
 }

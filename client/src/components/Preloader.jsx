@@ -3,18 +3,45 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { LUXURY_EASE, MOTION_DURATION } from '../lib/motion';
 
 const wordmark = Array.from('alyan');
+const STORAGE_KEY = 'alyan-preloader-played';
+
+function shouldPlayPreloader() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    return false;
+  }
+
+  try {
+    return window.sessionStorage.getItem(STORAGE_KEY) !== 'true';
+  } catch (error) {
+    if (error instanceof DOMException) {
+      return false;
+    }
+
+    throw error;
+  }
+}
 
 function Preloader() {
-  const [isVisible, setIsVisible] = useState(
-    () => !window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  );
+  const [isVisible, setIsVisible] = useState(shouldPlayPreloader);
 
   useEffect(() => {
     if (!isVisible) {
       return undefined;
     }
 
-    const timeoutId = window.setTimeout(() => setIsVisible(false), 1550);
+    try {
+      window.sessionStorage.setItem(STORAGE_KEY, 'true');
+    } catch (error) {
+      if (error instanceof DOMException) {
+        console.warn('Session storage is unavailable; skipping the preloader.', error);
+        setIsVisible(false);
+        return undefined;
+      }
+
+      throw error;
+    }
+
+    const timeoutId = window.setTimeout(() => setIsVisible(false), 950);
     return () => window.clearTimeout(timeoutId);
   }, [isVisible]);
 

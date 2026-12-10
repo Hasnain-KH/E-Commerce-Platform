@@ -11,8 +11,6 @@ function ProductsPage() {
   const [activeCategory, setActiveCategory] = useState('All');
 
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-
     const fetchProducts = async () => {
       try {
         setLoading(true);

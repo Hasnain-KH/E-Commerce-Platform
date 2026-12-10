@@ -11,8 +11,6 @@ function ProductDetailPage() {
   const [notFound, setNotFound] = useState(false);
 
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-
     const fetchProduct = async () => {
       try {
         setLoading(true);
